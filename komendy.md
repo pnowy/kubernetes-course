@@ -183,6 +183,14 @@ kubectl scale sts/app-staeful-set --replicas=5                        # zeskaluj
 dig app-stateful-set.default.svc.cluster.local                        # wpisy DNS dla headless service
 ```
 
+### Network Policy
+
+```bash
+minikube start -p network-policy --cni=calico
+kubectl -n kube-system get pods -l k8s-app=calico-node
+kubectl get networkpolicy                                           # pobierz wszystkie network policy w aktualnym namespace
+```
+
 ### Helm
 
 [Cheatsheet](https://helm.sh/docs/intro/cheatsheet/)
